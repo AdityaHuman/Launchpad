@@ -1,0 +1,45 @@
+/* ═══════════════════════════════════════════════════════════
+   buttons.css — Material 3 Icon Buttons
+   ═══════════════════════════════════════════════════════════ */
+
+.hdr-btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition: background var(--md-motion);
+}
+
+.hdr-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hdr-btn:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hdr-btn.hidden {
+  display: none;
+}
+
+.hdr-btn-accent {
+  background: #0084f9;
+  color: white;
+}
+
+.hdr-btn-accent:hover {
+  background: var(--md-sys-color-primary-container);
+}
+
+.hdr-btn:focus-visible,
+.qa-btn:focus-visible,
+.qa-back-btn:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}

@@ -1,0 +1,11 @@
+/* popup.css — DEPRECATED: styles are now modular.
+ * Load these instead:
+ *   ../styles/tokens.css   — Design tokens
+ *   ../styles/layout.css   — Shell, header, grid, scroll
+ *   ../styles/cards.css    — Tiles, folders, badges, ripple
+ *   ../styles/modals.css   — Context menu, quick-add
+ *   ../styles/buttons.css  — Icon buttons
+ *
+ * popup.html loads all 5 files directly.
+ * This file is kept for reference only.
+ */
