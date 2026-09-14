@@ -1,0 +1,265 @@
+/* ═══════════════════════════════════════════════════════════
+   layout.css — Material 3 App Layout
+
+   WHY THIS LAYOUT WORKS:
+   - html,body: fixed 360×580px, overflow:hidden
+   - .app: flex column, height:100%
+   - header: fixed 64px at top
+   - search/breadcrumb: fixed height when visible
+   - .grid: flex:1, overflow-y:auto (THE ONLY scroll container)
+
+   This prevents double scrollbars, scroll jumping, and
+   Chrome popup resizing issues.
+   ═══════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 360px;
+  height: max-content;
+  min-height: 300px;
+  max-height: 580px;
+  overflow: hidden;
+}
+
+body {
+  font-family: Inter, Roboto, system-ui, sans-serif;
+  font-size: 13px;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App wrapper — flex column fills the entire popup */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  height: 64px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  background: var(--md-sys-color-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline);
+  flex-shrink: 0;
+}
+
+.hdr-title {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hdr-right {
+  display: flex;
+  gap: 2px;
+}
+
+/* ── Breadcrumb ─────────────────────────────────────────── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  background: var(--md-sys-color-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline);
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.breadcrumb::-webkit-scrollbar {
+  display: none;
+}
+
+.breadcrumb.hidden {
+  display: none;
+}
+
+.breadcrumb-item {
+  all: unset;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 2px 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background var(--md-motion), color var(--md-motion);
+}
+
+.breadcrumb-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--md-sys-color-on-surface);
+}
+
+.breadcrumb-item.current {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+  cursor: default;
+}
+
+.breadcrumb-item:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.breadcrumb-sep {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 11px;
+  opacity: 0.5;
+}
+
+/* ── Search ─────────────────────────────────────────────── */
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--md-sys-color-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline);
+  flex-shrink: 0;
+}
+
+.search-wrap.hidden {
+  display: none;
+}
+
+#search-input {
+  all: unset;
+  flex: 1;
+  font-size: 14px;
+  color: var(--md-sys-color-on-surface);
+  caret-color: var(--md-sys-color-primary);
+}
+
+#search-input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+#search-input:focus-visible {
+  outline: 1px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ── Grid — flex:1, overflow-y:auto (THE ONLY scroll) ──── */
+.grid {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(calc(320px / var(--cols, 4) - 8px), calc(var(--icon-size, 28px) + 16px)), 1fr));
+  gap: 4px;
+  padding: 10px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  max-height: calc(var(--rows, 3) * (var(--icon-size, 28px) + 42px) + 24px);
+}
+
+body.auto-height .grid {
+  max-height: none;
+}
+
+.grid::-webkit-scrollbar {
+  width: 4px;
+}
+
+.grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.grid.hidden {
+  display: none;
+}
+
+/* List view */
+.grid.list-view {
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 10px 12px;
+}
+
+.grid.list-view .tile {
+  flex-direction: row;
+  padding: 10px 14px;
+  gap: 12px;
+  aspect-ratio: auto;
+  min-height: 48px;
+}
+
+.grid.list-view .tile-label {
+  text-align: left;
+  font-size: 12px;
+}
+
+/* Compact mode */
+body.compact-mode .tile {
+  padding: 8px 6px 6px;
+  gap: 4px;
+}
+
+body.compact-mode .tile-icon,
+body.compact-mode .tile-icon-fb {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+body.compact-mode .tile-label {
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* ── Empty / No results ─────────────────────────────────── */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 20px;
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+  flex: 1;
+}
+
+.empty svg {
+  opacity: 0.3;
+}
+
+.empty p {
+  font-size: 13px;
+}
+
+.empty.hidden {
+  display: none;
+}
+
+/* Spinning animation */
+.spinning svg {
+  animation: spin 600ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

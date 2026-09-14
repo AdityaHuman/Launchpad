@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Launchpad — Settings</title>
+  <link rel="stylesheet" href="../styles/tokens.css"/>
+  <link rel="stylesheet" href="settings.css"/>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img class="brand-icon" src="../../icons/icon.svg" alt="Launchpad" width="26" height="26">
+      <span class="brand-name">Launchpad</span>
+      <span class="brand-ver">Settings</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="shortcuts">Shortcuts</button>
+      <button class="tab" data-tab="folders">Folders</button>
+      <button class="tab" data-tab="appearance">Appearance</button>
+      <button class="tab" data-tab="behaviour">Behaviour</button>
+    </nav>
+  </header>
+
+  <main class="content">
+
+    <!-- ── SHORTCUTS ── -->
+    <section id="tab-shortcuts" class="panel active">
+      <div class="panel-hdr">
+        <h2>Shortcuts</h2>
+        <div class="panel-hdr-actions">
+          <button class="btn-sm btn-ghost" id="btn-export">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+          <label class="btn-sm btn-ghost">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Import
+            <input type="file" id="import-file" accept=".json" style="display:none"/>
+          </label>
+          <button class="btn-sm btn-ghost" id="btn-bulk-toggle" title="Select multiple for bulk delete">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="3" width="4" height="4" rx="1"/><line x1="9" y1="5" x2="21" y2="5"/><rect x="3" y="10" width="4" height="4" rx="1"/><line x1="9" y1="12" x2="21" y2="12"/><rect x="3" y="17" width="4" height="4" rx="1"/><line x1="9" y1="19" x2="21" y2="19"/></svg>
+            Select
+          </button>
+          <button class="btn-sm btn-accent" id="btn-add-sc">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <!-- Search bar for shortcuts list -->
+      <div class="sc-search-wrap">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="sc-search" type="text" class="sc-search-input" placeholder="Search shortcuts…" autocomplete="off" spellcheck="false"/>
+      </div>
+
+      <!-- Bulk delete bar (hidden until Select is active) -->
+      <div id="bulk-bar" class="bulk-bar hidden">
+        <span id="bulk-count" class="bulk-count">0 selected</span>
+        <div class="bulk-actions">
+          <button class="btn-sm btn-ghost" id="btn-select-all">Select all</button>
+          <button class="btn-sm btn-ghost" id="btn-select-none">None</button>
+          <!-- Move selected to folder -->
+          <select id="bulk-folder-sel" class="sel bulk-folder-sel">
+            <option value="">Move to folder…</option>
+          </select>
+          <button class="btn-sm btn-danger" id="btn-bulk-delete" disabled>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            Delete selected
+          </button>
+        </div>
+      </div>
+
+      <div id="sc-list" class="sc-list"></div>
+    </section>
+
+    <!-- ── FOLDERS ── -->
+    <section id="tab-folders" class="panel">
+      <div class="panel-hdr">
+        <h2>Folders</h2>
+        <button class="btn-sm btn-accent" id="btn-add-folder">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Folder
+        </button>
+      </div>
+      <div id="folder-list" class="folder-list"></div>
+    </section>
+
+    <!-- ── APPEARANCE ── -->
+    <section id="tab-appearance" class="panel">
+      <div class="panel-hdr"><h2>Appearance</h2></div>
+      <div class="card">
+        <div class="card-row">
+          <div class="row-label-group"><span class="row-label">Theme</span><span class="row-hint">Light or dark mode</span></div>
+          <div class="seg" id="seg-theme"><button class="seg-btn active" data-theme="dark">Dark</button><button class="seg-btn" data-theme="light">Light</button></div>
+        </div>
+        <div class="card-row">
+          <div class="row-label-group"><span class="row-label">View mode</span><span class="row-hint">Grid or List layout</span></div>
+          <div class="seg" id="seg-viewmode"><button class="seg-btn active" data-view="grid">Grid</button><button class="seg-btn" data-view="list">List</button></div>
+        </div>
+        <div class="card-row">
+          <div class="row-label-group"><span class="row-label">Tile labels</span><span class="row-hint">Show or hide text under icons</span></div>
+          <div class="seg" id="seg-labels"><button class="seg-btn active" data-show="true">Show</button><button class="seg-btn" data-show="false">Hide</button></div>
+        </div>
+        <div class="card-row">
+          <div class="row-label-group"><span class="row-label">Grid columns</span><span class="row-hint">Tile columns in the popup</span></div>
+          <select id="sel-cols" class="sel"><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option></select>
+        </div>
+        <div class="card-row">
+          <div class="row-label-group"><span class="row-label">Grid rows</span><span class="row-hint">Max visible rows before scrolling</span></div>
+          <select id="sel-rows" class="sel"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option></select>
+        </div>
+        <div class="card-row">
+          <div class="row-label-group"><span class="row-label">Grid height</span><span class="row-hint">Fixed max rows, or Dynamic growth</span></div>
+          <div class="seg" id="seg-height"><button class="seg-btn active" data-height="fixed">Fixed</button><button class="seg-btn" data-height="dynamic">Dynamic</button></div>
+        </div>
+        <div class="card-row" style="border:none">
+          <div class="row-label-group"><span class="row-label">Icon size</span><span class="row-hint">Favicon size in each tile</span></div>
+          <select id="sel-icon" class="sel"><option value="20">Small</option><option value="28">Medium</option><option value="36" selected>Large</option></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BEHAVIOUR ── -->
+    <section id="tab-behaviour" class="panel">
+      <div class="panel-hdr"><h2>Behaviour</h2></div>
+      <div class="card">
+        <div class="radio-stack" id="beh-group">
+          <label class="radio-card" data-val="smart">
+            <div class="rdot-wrap"><input type="radio" name="beh" value="smart"/><div class="rdot"></div></div>
+            <div class="radio-text"><span class="radio-title">Focus existing tab</span><span class="radio-hint">Switches to an already-open tab. If not open, opens a new tab.</span></div>
+          </label>
+          <label class="radio-card" data-val="new-tab">
+            <div class="rdot-wrap"><input type="radio" name="beh" value="new-tab"/><div class="rdot"></div></div>
+            <div class="radio-text"><span class="radio-title">Open shortcuts in a new tab</span><span class="radio-hint">Always opens a fresh tab, even if the site is already open.</span></div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══ Shortcut Modal ══ -->
+<div id="sc-modal-bg" class="modal-bg hidden">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3 id="sc-modal-title">Add Shortcut</h3>
+      <button class="icon-btn" id="sc-modal-x"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="sc-id"/>
+      <div class="icon-panel">
+        <div id="icon-preview" class="icon-preview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+        <div class="icon-controls">
+          <span class="icon-panel-label">Custom icon <span class="icon-panel-optional">(optional)</span></span>
+          <div class="icon-row">
+            <label class="btn-sm btn-ghost icon-upload-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload<input type="file" id="icon-file" accept="image/*" style="display:none"/></label>
+            <span class="icon-or">or</span>
+            <input id="sc-icon-url" type="url" class="finput icon-url-input" placeholder="https://example.com/icon.png" autocomplete="off"/>
+          </div>
+          <div class="icon-status-row"><span id="icon-status" class="icon-status"></span><button class="btn-sm btn-ghost danger-hover" id="btn-clear-icon" style="display:none"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Clear</button></div>
+        </div>
+      </div>
+      <div id="tab-suggestion" class="tab-suggestion hidden">
+        <div class="tab-suggestion-left"><img id="tab-sug-favicon" class="tab-sug-favicon" alt="" src=""/><div class="tab-sug-info"><span id="tab-sug-title" class="tab-sug-title"></span><span id="tab-sug-url" class="tab-sug-url"></span></div></div>
+        <div class="tab-suggestion-right"><span class="tab-sug-label">Current tab</span><div class="tab-sug-actions"><button id="btn-use-tab" class="btn-sm btn-accent">Use this site</button><button id="btn-dismiss-sug" class="icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="flabel" for="sc-name">Name</label><input id="sc-name" type="text" class="finput" placeholder="e.g. GitHub" autocomplete="off" spellcheck="false"/></div>
+        <div class="field"><label class="flabel" for="sc-folder">Folder</label><select id="sc-folder" class="fsel"></select></div>
+      </div>
+      <div class="field">
+        <label class="flabel" for="sc-url">URL</label>
+        <input id="sc-url" type="url" class="finput" placeholder="https://example.com" autocomplete="off" spellcheck="false"/>
+        <div id="fav-strip" class="fav-strip hidden"><span id="fav-icon"></span><span id="fav-domain" class="fav-domain"></span></div>
+      </div>
+      <div class="field"><label class="flabel" for="sc-beh">Open behaviour</label><select id="sc-beh" class="fsel"><option value="inherit">Inherit default</option><option value="smart">Focus existing tab</option><option value="new-tab">Always open in a new tab</option></select></div>
+    </div>
+    <div class="modal-foot"><button class="btn-sm btn-ghost" id="sc-cancel">Cancel</button><button class="btn-sm btn-accent" id="sc-save">Save</button></div>
+  </div>
+</div>
+
+<!-- ══ Folder Modal ══ -->
+<div id="folder-modal-bg" class="modal-bg hidden">
+  <div class="modal modal-sm">
+    <div class="modal-hdr">
+      <h3 id="folder-modal-title">New Folder</h3>
+      <button class="icon-btn" id="folder-modal-x"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label class="flabel" for="folder-name">Name</label><input id="folder-name" type="text" class="finput" placeholder="e.g. Work" autocomplete="off"/></div>
+      <!-- Parent folder selector for nested folders -->
+      <div class="field"><label class="flabel" for="folder-parent">Parent folder (optional)</label><select id="folder-parent" class="fsel"><option value="">— None (root) —</option></select></div>
+      <!-- Color picker -->
+      <div class="field">
+        <label class="flabel">Folder color</label>
+        <div class="color-swatches" id="color-swatches">
+          <button class="swatch active" data-color="" style="background:var(--md-primary)" title="Default"></button>
+          <button class="swatch" data-color="#ff6b6b" style="background:#ff6b6b" title="Red"></button>
+          <button class="swatch" data-color="#ffa94d" style="background:#ffa94d" title="Orange"></button>
+          <button class="swatch" data-color="#ffd43b" style="background:#ffd43b" title="Yellow"></button>
+          <button class="swatch" data-color="#69db7c" style="background:#69db7c" title="Green"></button>
+          <button class="swatch" data-color="#4dabf7" style="background:#4dabf7" title="Blue"></button>
+          <button class="swatch" data-color="#da77f2" style="background:#da77f2" title="Purple"></button>
+          <button class="swatch" data-color="#f783ac" style="background:#f783ac" title="Pink"></button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn-sm btn-ghost" id="folder-cancel">Cancel</button><button class="btn-sm btn-accent" id="folder-save">Save</button></div>
+  </div>
+</div>
+
+<script type="module" src="settings.js"></script>
+</body>
+</html>
